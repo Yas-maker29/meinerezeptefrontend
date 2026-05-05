@@ -1,0 +1,22 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">🍳 Meine Rezepte</h2>
+
+  <div class="row">
+    <div class="col-md-6 mb-3" *ngFor="let recipe of recipes">
+
+      <div class="card recipe-card shadow p-3">
+        <h5>{{ recipe.name }}</h5>
+        <button class="btn btn-sm btn-primary">Details</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="text-end mt-3">
+    <button class="btn btn-success" (click)="addRecipe()">
+      + Rezept hinzufügen
+    </button>
+  </div>
+
+</div>
