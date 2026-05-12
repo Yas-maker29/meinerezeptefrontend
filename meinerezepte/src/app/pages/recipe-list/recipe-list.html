@@ -1,22 +1,23 @@
 <div class="container mt-4">
+  <div class="title-box mb-4 text-center">
 
-  <h2 class="text-center mb-4">🍳 Meine Rezepte</h2>
+    <h1>🍳 Meine Rezepte</h1>
 
-  <div class="row">
-    <div class="col-md-6 mb-3" *ngFor="let recipe of recipes">
+  </div>
 
-      <div class="card recipe-card shadow p-3">
-        <h5>{{ recipe.name }}</h5>
-        <button class="btn btn-sm btn-primary">Details</button>
+  <!-- Das Grid ist jetzt der direkte Container für die Karten -->
+  <div class="recipe-grid">
+    <div class="recipe-card-container"
+         *ngFor="let recipe of recipes"
+         [ngStyle]="{'--glow-color': recipe.color}"
+         (click)="openRecipe(recipe)">
+
+      <div class="recipe-card">
+        <div class="recipe-title">
+          {{ recipe.name }}
+        </div>
       </div>
 
     </div>
   </div>
-
-  <div class="text-end mt-3">
-    <button class="btn btn-success" (click)="addRecipe()">
-      + Rezept hinzufügen
-    </button>
-  </div>
-
 </div>

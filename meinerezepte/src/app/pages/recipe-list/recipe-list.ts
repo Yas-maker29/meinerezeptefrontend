@@ -4,21 +4,42 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-recipe-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule],   // 👈 DAS FEHLT BEI DIR
   templateUrl: './recipe-list.html',
   styleUrls: ['./recipe-list.css']
 })
 export class RecipeListComponent {
 
   recipes = [
-    { id: '1', name: 'Pizza' },
-    { id: '2', name: 'Pasta' }
+    {
+      name: 'Pasta Carbonara',
+      color: '#ff6a00'
+    },
+    {
+      name: 'Gemischter Salat',
+      color: '#00ff88'
+    },
+    {
+      name: 'Pfannkuchen',
+      color: '#00aaff'
+    },
+    {
+      name: 'Burger',
+      color: '#cc66ff'
+    }
   ];
 
+  selectedRecipe: any = null;
+
+  openRecipe(recipe: any) {
+    this.selectedRecipe = recipe;
+  }
+
+  closeRecipe() {
+    this.selectedRecipe = null;
+  }
+
   addRecipe() {
-    this.recipes.push({
-      id: Date.now().toString(),
-      name: 'Neues Rezept'
-    });
+    alert('Add Recipe clicked');
   }
 }
