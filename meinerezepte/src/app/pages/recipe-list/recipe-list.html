@@ -13,6 +13,13 @@
          (click)="openRecipe(recipe)">
 
       <div class="recipe-card">
+
+        <button class="delete-recipe-btn"
+                (click)="deleteRecipe(recipe, $event)">
+
+          ✕
+        </button>
+
         <div class="recipe-title">
           {{ recipe.name }}
         </div>
@@ -20,4 +27,94 @@
 
     </div>
   </div>
+  <!-- ADD BUTTON -->
+
+  <div class="add-recipe-wrapper">
+
+    <button class="add-recipe-btn" (click)="openAddRecipeModal()">
+
+      +
+    </button>
+  </div>
+  <!-- POPUP -->
+
+  <div class="popup-overlay" *ngIf="editedRecipe">
+
+    <div class="popup-window">
+
+      <button class="back-btn" (click)="closeRecipe()">
+        ← Zurück
+      </button>
+      <button class="save-btn" (click)="saveEditedRecipe()">
+        Speichern
+      </button>
+      <h2>{{  editedRecipe.name }}</h2>
+
+      <h3>Zutaten:</h3>
+
+      <div
+        class="ingredient-item"
+        *ngFor="let ingredient of editedRecipe.ingredients; let i = index">
+
+        <input [(ngModel)]="editedRecipe.ingredients[i]" />
+
+        <button (click)="removeIngredient(i)">
+          ❌
+        </button>
+
+      </div>
+
+      <div class="add-section">
+
+        <input
+          type="text"
+          placeholder="Neue Zutat"
+          [(ngModel)]="newIngredient">
+
+        <button (click)="addIngredient()">
+          Hinzufügen
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!-- ADD RECIPE MODAL -->
+
+<div class="popup-overlay" *ngIf="showAddModal">
+
+  <div class="popup-window">
+
+    <h2>🍳 Neues Rezept</h2>
+
+    <h3>Rezeptname</h3>
+
+    <input
+      class="recipe-name-input"
+      type="text"
+      placeholder="z.B. Pizza"
+      [(ngModel)]="newRecipeName">
+
+    <div class="popup-actions">
+
+      <button class="back-btn"
+              (click)="closeAddRecipeModal()">
+
+        ← Zurück
+
+      </button>
+
+      <button class="save-btn"
+              (click)="saveRecipe()">
+
+        Speichern
+
+      </button>
+
+    </div>
+
+  </div>
+
 </div>
