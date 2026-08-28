@@ -64,11 +64,38 @@ export class RecipeListComponent implements OnInit {
   }
 saveEditedRecipe() {
 
-  this.selectedRecipe.ingredients = [
+  if (!this.selectedRecipe) {
+    return;
+  }
+
+  const updatedIngredients = [
     ...this.editedRecipe.ingredients
   ];
 
-  this.closeRecipe();
+  this.http.put(
+    `http://localhost:3000/api/recipes/${this.selectedRecipe._id}`,
+    {
+      ingredients: updatedIngredients
+    }
+  ).subscribe({
+    next: (response) => {
+
+      console.log('Zutaten erfolgreich aktualisiert:', response);
+
+      this.loadRecipes();
+
+      this.closeRecipe();
+    },
+
+    error: (error) => {
+
+      console.error(
+        'Fehler beim Aktualisieren der Zutaten:',
+        error
+      );
+
+    }
+  });
 }
 
   addIngredient() {
