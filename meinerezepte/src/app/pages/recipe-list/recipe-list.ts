@@ -127,9 +127,32 @@ saveEditedRecipe() {
   }
  deleteRecipe(recipe: any, event: Event) {
 
-
    event.stopPropagation();
-   this.recipes = this.recipes.filter(r => r !== recipe);
+
+   if (!recipe._id) {
+     console.error('Rezept hat keine ID');
+     return;
+   }
+
+   this.http.delete(
+     `http://localhost:3000/api/recipes/${recipe._id}`
+   ).subscribe({
+     next: (response) => {
+
+       console.log('Rezept erfolgreich gelöscht:', response);
+
+       this.loadRecipes();
+     },
+
+     error: (error) => {
+
+       console.error(
+         'Fehler beim Löschen des Rezepts:',
+         error
+       );
+
+     }
+   });
  }
   saveRecipe() {
 
