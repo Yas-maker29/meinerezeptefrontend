@@ -106,16 +106,34 @@ saveEditedRecipe() {
  }
   saveRecipe() {
 
-    if (this.newRecipeName.trim() !== '') {
-
-      this.recipes.push({
-        name: this.newRecipeName,
-        color: this.getRandomColor(),
-        ingredients: []
-      });
-
-      this.closeAddRecipeModal();
+    if (this.newRecipeName.trim() === '') {
+      return;
     }
+
+    const newRecipe = {
+      name: this.newRecipeName.trim(),
+      ingredients: []
+    };
+
+    this.http.post<any>(
+      'http://localhost:3000/api/recipes',
+      newRecipe
+    ).subscribe({
+      next: (response) => {
+
+        console.log('Rezept gespeichert:', response);
+
+        this.loadRecipes();
+
+        this.closeAddRecipeModal();
+      },
+
+      error: (error) => {
+
+        console.error('Fehler beim Speichern:', error);
+
+      }
+    });
   }
 
   getRandomColor(): string {
