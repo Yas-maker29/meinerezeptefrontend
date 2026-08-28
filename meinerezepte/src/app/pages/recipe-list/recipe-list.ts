@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit , ChangeDetectorRef } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -9,30 +10,31 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './recipe-list.html',
   styleUrls: ['./recipe-list.css']
 })
-export class RecipeListComponent {
+export class RecipeListComponent implements OnInit {
+  constructor(
+    private http: HttpClient,
+    private cdr: ChangeDetectorRef
+  ) {}
+  ngOnInit(): void {
+    console.log('RecipeListComponent wurde gestartet');
+    this.loadRecipes();
+  }
+  loadRecipes() {
+    this.http.get<any[]>('http://localhost:3000/api/recipes')
+      .subscribe({
+        next: (data) => {
+          this.recipes = data;
 
-  recipes = [
-    {
-      name: 'Pasta Carbonara',
-      color: '#ff6a00',
-      ingredients: ['Pasta', 'Ei', 'Parmesan', 'Speck']
-    },
-    {
-      name: 'Gemischter Salat',
-      color: '#00ff88',
-      ingredients: ['Salat', 'Tomaten', 'Gurke']
-    },
-    {
-      name: 'Pfannkuchen',
-      color: '#00aaff',
-      ingredients: ['Milch', 'Mehl', 'Ei']
-    },
-    {
-      name: 'Burger',
-      color: '#cc66ff',
-      ingredients: ['Brot', 'Fleisch', 'Käse']
-    }
-  ];
+          console.log('Rezepte vom Backend:', data);
+
+          this.cdr.detectChanges();
+        },
+        error: (error) => {
+          console.error('Fehler beim Laden der Rezepte:', error);
+        }
+      });
+  }
+  recipes: any[] = [];
 
   selectedRecipe: any = null;
   editedRecipe: any = null;
