@@ -1,93 +1,272 @@
-# MeineRezepte
+# 🍳 MeineRezepte – Frontend
 
+Ein einfaches Angular-Frontend zur Verwaltung eigener Kochrezepte. Rezepte werden als
+Pfannen-Karten dargestellt, können angelegt, geöffnet, bearbeitet (Zutaten) und
+gelöscht werden. Die Daten werden über eine REST-API von einem separaten Backend
+geladen und gespeichert.
 
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Inhaltsverzeichnis
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- [Über das Projekt](#über-das-projekt)
+- [Screenshots](#screenshots)
+- [Tech-Stack](#tech-stack)
+- [Voraussetzungen](#voraussetzungen)
+- [Installation](#installation)
+- [Projekt starten](#projekt-starten)
+- [Seiten & Komponenten im Detail](#seiten--komponenten-im-detail)
+  - [1. Rezeptübersicht](#1-rezeptübersicht-recipe-list)
+  - [2. Rezept-Detail-Popup (Zutaten bearbeiten)](#2-rezept-detail-popup-zutaten-bearbeiten)
+  - [3. Neues-Rezept-Popup](#3-neues-rezept-popup)
+- [Backend-Anbindung / API](#backend-anbindung--api)
+- [Projektstruktur](#projektstruktur)
+- [Build](#build)
+- [Tests](#tests)
+- [Bekannte Einschränkungen](#bekannte-einschränkungen)
+- [Roadmap](#roadmap)
+- [Autor](#autor)
+- [Lizenz](#lizenz)
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Über das Projekt
 
-```
-cd existing_repo
-git remote add origin https://gitlab.rz.htw-berlin.de/s0598364/meinerezepte.git
-git branch -M main
-git push -uf origin main
-```
+**MeineRezepte** ist eine kleine, aber liebevoll gestaltete Single-Page-Application
+zum Verwalten von Kochrezepten. Statt klassischer Listen werden Rezepte als
+gusseiserne Pfannen mit farbigem Glow-Effekt dargestellt. Jede Pfanne lässt sich
+anklicken, um die Zutatenliste einzusehen und zu bearbeiten.
 
-## Integrate with your tools
+**Funktionsumfang:**
+- 📋 Rezepte in einer Kartenansicht anzeigen
+- ➕ Neues Rezept per Popup anlegen
+- ✏️ Zutaten eines Rezepts hinzufügen, bearbeiten und entfernen
+- 🗑️ Rezepte löschen
+- 🔌 Vollständige Anbindung an ein REST-Backend (`GET`, `POST`, `PUT`, `DELETE`)
 
-- [ ] [Set up project integrations](https://gitlab.rz.htw-berlin.de/s0598364/meinerezepte/-/settings/integrations)
+---
 
-## Collaborate with your team
+## Screenshots
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+> 📸 **Hinweis:** Bitte eigene Screenshots der laufenden App im Ordner
+> `docs/screenshots/` ablegen (Dateinamen wie unten verwenden) – dann werden sie
+> hier auf GitLab automatisch angezeigt.
 
-## Test and Deploy
+| Rezeptübersicht | Rezept bearbeiten | Neues Rezept |
+|---|---|---|
+| ![Rezeptübersicht](docs/screenshots/uebersicht.png) | ![Rezept bearbeiten](docs/screenshots/rezept-bearbeiten.png) | ![Neues Rezept](docs/screenshots/neues-rezept.png) |
 
-Use the built-in continuous integration in GitLab.
+<details>
+<summary>So fügst du eigene Screenshots hinzu</summary>
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+1. App lokal starten (`npm start`, siehe unten) und Backend auf Port `3000` laufen lassen.
+2. Screenshots der drei Ansichten machen (z. B. mit dem Browser-Screenshot-Tool oder `Cmd/Win + Shift + S`).
+3. Bilder im Ordner `docs/screenshots/` unter genau diesen Namen speichern:
+   - `uebersicht.png`
+   - `rezept-bearbeiten.png`
+   - `neues-rezept.png`
+4. Commit & Push – die Tabelle oben rendert die Bilder dann automatisch in GitLab.
 
-***
+</details>
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Tech-Stack
 
-## Suggestions for a good README
+| Bereich | Technologie |
+|---|---|
+| Framework | [Angular](https://angular.dev) 21 (Standalone Components) |
+| Sprache | TypeScript 5.9 |
+| Styling | CSS3, [Bootstrap](https://getbootstrap.com/) |
+| HTTP | `@angular/common/http` (`HttpClient`) |
+| Forms | `FormsModule` (Template-driven / `ngModel`) |
+| Tests | Vitest |
+| Formatierung | Prettier |
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## Voraussetzungen
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- [Node.js](https://nodejs.org/) (empfohlen: aktuelle LTS-Version)
+- npm (wird mit Node.js installiert)
+- [Angular CLI](https://angular.dev/tools/cli) (optional global, sonst über `npx ng`)
+- Ein laufendes **MeineRezepte-Backend** unter `http://localhost:3000` (separates Repository)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```bash
+# Repository klonen
+git clone https://gitlab.rz.htw-berlin.de/s0598364/meinerezepte.git
+cd meinerezepte/meinerezepte
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+# Abhängigkeiten installieren
+npm install
+```
+
+---
+
+## Projekt starten
+
+```bash
+npm start
+# äquivalent zu: ng serve
+```
+
+Die App ist danach unter **http://localhost:4200** erreichbar.
+
+> ⚠️ Wichtig: Das Backend muss parallel unter `http://localhost:3000` laufen,
+> da die API-URL aktuell fest im Code hinterlegt ist (siehe
+> [Bekannte Einschränkungen](#bekannte-einschränkungen)).
+
+---
+
+## Seiten & Komponenten im Detail
+
+Die App besteht aus **einer Hauptseite** (`RecipeListComponent`), die zwei
+Popup-Ansichten (Modals) ein- und ausblendet. Es gibt kein klassisches Routing
+zwischen mehreren URLs – alles spielt sich auf einer Seite ab.
+
+### 1. Rezeptübersicht (`recipe-list`)
+
+Die Startseite der App. Zeigt alle gespeicherten Rezepte als kreisrunde
+"Pfannen"-Karten in einem responsiven Grid an.
+
+**Was passiert hier:**
+- Beim Laden (`ngOnInit`) wird `GET /api/recipes` aufgerufen und alle Rezepte
+  vom Backend geholt.
+- Jede Karte zeigt den Rezeptnamen und besitzt einen individuellen Glow-Farbton.
+- Klick auf eine Karte öffnet das **Rezept-Detail-Popup** mit den Zutaten dieses Rezepts.
+- Ein „✕“-Button auf jeder Karte löscht das jeweilige Rezept sofort
+  (`DELETE /api/recipes/:id`), ohne die Detailansicht zu öffnen.
+- Ein großer „+“-Button unterhalb des Grids öffnet das **Neues-Rezept-Popup**.
+
+**Relevante Dateien:**
+`src/app/pages/recipe-list/recipe-list.ts`, `.html`, `.css`
+
+### 2. Rezept-Detail-Popup (Zutaten bearbeiten)
+
+Öffnet sich als Overlay, sobald eine Rezeptkarte angeklickt wird.
+
+**Was passiert hier:**
+- Zeigt den Namen des Rezepts sowie eine editierbare Liste aller Zutaten
+  (jede Zutat ist ein Textfeld).
+- Zutaten können direkt im Textfeld geändert, per „❌“ entfernt oder über das
+  Eingabefeld „Neue Zutat“ + „Hinzufügen“ ergänzt werden.
+- Der „Speichern“-Button sendet die aktualisierte Zutatenliste per
+  `PUT /api/recipes/:id` an das Backend und lädt danach die Rezeptliste neu.
+- „← Zurück“ schließt das Popup ohne zu speichern.
+
+**Relevante Datei:** dieselbe `recipe-list`-Komponente (gesteuert über
+`selectedRecipe` / `editedRecipe`)
+
+### 3. Neues-Rezept-Popup
+
+Öffnet sich über den „+“-Button auf der Übersichtsseite.
+
+**Was passiert hier:**
+- Eingabefeld für den Rezeptnamen.
+- „Speichern“ legt ein neues Rezept mit leerer Zutatenliste an
+  (`POST /api/recipes`) und schließt anschließend das Popup.
+- „← Zurück“ bricht den Vorgang ab, ohne etwas zu speichern.
+- Nach dem Speichern erscheint das neue Rezept sofort als Karte in der Übersicht.
+
+---
+
+## Backend-Anbindung / API
+
+Das Frontend kommuniziert mit folgenden Endpunkten (Basis-URL aktuell:
+`http://localhost:3000/api/recipes`):
+
+| Methode | Endpunkt | Zweck |
+|---|---|---|
+| `GET` | `/api/recipes` | Alle Rezepte laden |
+| `POST` | `/api/recipes` | Neues Rezept anlegen (`{ name, ingredients: [] }`) |
+| `PUT` | `/api/recipes/:id` | Zutatenliste eines Rezepts aktualisieren |
+| `DELETE` | `/api/recipes/:id` | Rezept löschen |
+
+---
+
+## Projektstruktur
+
+```
+meinerezepte/
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── app/
+│   │   ├── pages/
+│   │   │   └── recipe-list/        # Haupt-/einzige Seite der App
+│   │   │       ├── recipe-list.ts
+│   │   │       ├── recipe-list.html
+│   │   │       └── recipe-list.css
+│   │   ├── app.ts                  # Root-Komponente
+│   │   ├── app.html
+│   │   ├── app.config.ts           # Provider (Router, HttpClient, ...)
+│   │   └── app.routes.ts           # Routing (aktuell leer)
+│   ├── assets/
+│   │   └── images/kueche.jpg       # Hintergrundbild
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.css
+├── angular.json
+├── package.json
+└── tsconfig*.json
+```
+
+---
+
+## Build
+
+```bash
+npm run build
+```
+
+Die kompilierten Dateien landen im `dist/`-Ordner und können auf einem
+beliebigen statischen Webserver bereitgestellt werden.
+
+---
+
+## Tests
+
+```bash
+npm test
+```
+
+Führt die Unit-Tests mit Vitest aus.
+
+---
+
+## Bekannte Einschränkungen
+
+- Die Backend-URL (`http://localhost:3000/api/recipes`) ist **hart codiert** in
+  `recipe-list.ts` statt über `environment.ts` konfigurierbar zu sein.
+- Es gibt keine Fehleranzeige in der UI – Fehler werden aktuell nur in der
+  Browser-Konsole geloggt.
+- Kein Routing / keine eigenen URLs für die Popups (rein zustandsbasiert über
+  Component-Variablen gesteuert).
+- Keine Nutzer-Authentifizierung.
+
+---
 
 ## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- [ ] Backend-URL über `environment.ts` konfigurierbar machen
+- [ ] Fehler- und Ladezustände visuell im UI anzeigen
+- [ ] Rezeptbilder / Mengenangaben pro Zutat ergänzen
+- [ ] Suche und Filter für Rezepte
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+---
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Autor
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Projekt im Rahmen eines Studiums an der HTW Berlin.
 
-## License
-For open source projects, say how it is licensed.
+## Lizenz
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Dieses Projekt steht unter der MIT-Lizenz (sofern nicht anders angegeben).
