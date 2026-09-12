@@ -52,26 +52,13 @@ anklicken, um die Zutatenliste einzusehen und zu bearbeiten.
 
 ## Screenshots
 
-> 📸 **Hinweis:** Bitte eigene Screenshots der laufenden App im Ordner
-> `docs/screenshots/` ablegen (Dateinamen wie unten verwenden) – dann werden sie
-> hier auf GitLab automatisch angezeigt.
+
 
 | Rezeptübersicht | Rezept bearbeiten | Neues Rezept |
 |---|---|---|
 | ![Rezeptübersicht](docs/screenshots/uebersicht.png) | ![Rezept bearbeiten](docs/screenshots/rezept-bearbeiten.png) | ![Neues Rezept](docs/screenshots/neues-rezept.png) |
 
-<details>
-<summary>So fügst du eigene Screenshots hinzu</summary>
 
-1. App lokal starten (`npm start`, siehe unten) und Backend auf Port `3000` laufen lassen.
-2. Screenshots der drei Ansichten machen (z. B. mit dem Browser-Screenshot-Tool oder `Cmd/Win + Shift + S`).
-3. Bilder im Ordner `docs/screenshots/` unter genau diesen Namen speichern:
-   - `uebersicht.png`
-   - `rezept-bearbeiten.png`
-   - `neues-rezept.png`
-4. Commit & Push – die Tabelle oben rendert die Bilder dann automatisch in GitLab.
-
-</details>
 
 ---
 
