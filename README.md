@@ -90,7 +90,7 @@ anklicken, um die Zutatenliste einzusehen und zu bearbeiten.
 ```bash
 # Repository klonen
 git clone https://gitlab.rz.htw-berlin.de/s0598364/meinerezepte.git
-cd meinerezepte/meinerezepte
+cd meinerezeptefrontend/meinerezepte
 
 # Abhängigkeiten installieren
 npm install
