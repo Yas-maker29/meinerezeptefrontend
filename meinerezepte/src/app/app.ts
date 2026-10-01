@@ -1,3 +1,4 @@
+//Hier wird RecipeListComponent importiert:
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { RecipeListComponent } from './pages/recipe-list/recipe-list';
