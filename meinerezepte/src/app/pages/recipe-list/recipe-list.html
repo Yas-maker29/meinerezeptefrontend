@@ -1,5 +1,10 @@
 <div class="container mt-4">
   <div class="title-box mb-4 text-center">
+    <!--mt-4 = Bootstrap-Klasse:
+    "margin-top" mit einer bestimmten Größe.
+
+    Alles, was jetzt kommt, liegt innerhalb dieses Containers.
+    -->
 
     <h1>🍳 Meine Rezepte</h1>
 
@@ -7,30 +12,44 @@
 
   <!-- Das Grid ist jetzt der direkte Container für die Karten -->
   <div class="recipe-grid">
-    <div class="recipe-card-container"
-         *ngFor="let recipe of recipes"
-         [ngStyle]="{'--glow-color': recipe.color}"
-         (click)="openRecipe(recipe)">
+    <!-- Das Grid ist jetzt der direkte Container für die Karten -->
+    <div class="recipe-card-container">
+    <!--"Gehe durch das Array 'recipes'.
+    Für jedes Element erstelle diesen <div>."-->
+    *ngFor="let recipe of recipes"
+    [ngStyle]="{'--glow-color': recipe.color}"
+      <!--Wenn der Benutzer auf diese Rezeptkarte klickt,
+      wird die Angular-Methode openRecipe(recipe) aufgerufen.-->
+    (click)="openRecipe(recipe)">
 
-      <div class="recipe-card">
+ <div class="recipe-card">
 
-        <button class="delete-recipe-btn"
-                (click)="deleteRecipe(recipe, $event)">
+   <!--Wenn man auf das X klickt, wird: deleteRecipe(...) aufgerufen.
+  $event
+  = das aktuelle Browser-Event.
 
-          ✕
-        </button>
+  Das ist besonders wichtig, weil du damit
+  verhindern kannst, dass der Klick zusätzlich
+  die Rezeptkarte öffnet.-->
+  <button class="delete-recipe-btn"
+          (click)="deleteRecipe(recipe, $event)">
 
-        <div class="recipe-title">
-          {{ recipe.name }}
-        </div>
-      </div>
+    ✕
+  </button>
 
-    </div>
+  <div class="recipe-title">
+    {{ recipe.name }}
   </div>
-  <!-- ADD BUTTON -->
+</div>
+
+</div>
+</div>
+<!-- ADD BUTTON-->
 
   <div class="add-recipe-wrapper">
 
+    <!--Wenn der Benutzer auf + klickt,
+    wird die TypeScript-Methode openAddRecipeModal() ausgeführt.-->
     <button class="add-recipe-btn" (click)="openAddRecipeModal()">
 
       +
@@ -38,14 +57,23 @@
   </div>
   <!-- POPUP -->
 
+  <!-- "Zeige diesen Bereich nur,
+  wenn editedRecipe einen Wert enthält."-->
   <div class="popup-overlay" *ngIf="editedRecipe">
 
     <div class="popup-window">
 
       <button class="back-btn" (click)="closeRecipe()">
+        <!--Zurück-Button.Beim Klick wird:
+        closeRecipe() aufgerufen. Diese Methode setzt :editedRecipe = null
+        Dadurch verschwindet das Popup wieder-->
+
         ← Zurück
       </button>
       <button class="save-btn" (click)="saveEditedRecipe()">
+        <!--Speichern-Button. Beim Klick wird:saveEditedRecipe()aufgerufen.
+            Diese Methode speichert normalerweise
+            die Änderungen am Rezept.-->
         Speichern
       </button>
       <h2>{{  editedRecipe.name }}</h2>
@@ -55,10 +83,11 @@
       <div
         class="ingredient-item"
         *ngFor="let ingredient of editedRecipe.ingredients; let i = index">
-
+        <!--verbindet das Eingabefeld mit der TypeScript-Variable-->
         <input [(ngModel)]="editedRecipe.ingredients[i]" />
 
         <button (click)="removeIngredient(i)">
+          <!--Button zum Löschen dieser Zutat.-->
           ❌
         </button>
 
@@ -70,21 +99,23 @@
           type="text"
           placeholder="Neue Zutat"
           [(ngModel)]="newIngredient">
+        <!--verbindet das Eingabefeld mit der TypeScript-Variable:newIngredient-->
 
-        <button (click)="addIngredient()">
-          Hinzufügen
-        </button>
+       <button (click)="addIngredient()">
+         <!--Wenn der Benutzer klickt, wird addIngredient() ausgeführt.-->
+         Hinzufügen
+       </button>
 
-      </div>
+     </div>
 
-    </div>
+   </div>
 
-  </div>
+ </div>
 </div>
 <!-- ADD RECIPE MODAL -->
 
 <div class="popup-overlay" *ngIf="showAddModal">
-
+  <!--Das Popup wird nur angezeigt,wenn showAddModal true ist.-->
   <div class="popup-window">
 
     <h2>🍳 Neues Rezept</h2>
@@ -95,26 +126,30 @@
       class="recipe-name-input"
       type="text"
       placeholder="z.B. Pizza"
-      [(ngModel)]="newRecipeName">
+    [(ngModel)]="newRecipeName">
+    <!--verbindet das Input-Feld mit typescript variable: newRecipeName-->
+
 
     <div class="popup-actions">
 
-      <button class="back-btn"
-              (click)="closeAddRecipeModal()">
+    <button class="back-btn"
 
-        ← Zurück
+      (click)="closeAddRecipeModal()">
+      <!--bei clicken auf zurück button wird showaddmodal wert auf false dann popup geschlossen-->
 
-      </button>
+      ← Zurück
 
-      <button class="save-btn"
-              (click)="saveRecipe()">
+    </button>
 
-        Speichern
+    <button class="save-btn"
+            (click)="saveRecipe()">
 
-      </button>
+      Speichern
 
-    </div>
+    </button>
 
   </div>
+
+</div>
 
 </div>
