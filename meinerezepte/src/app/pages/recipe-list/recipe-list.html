@@ -13,14 +13,17 @@
   <!-- Das Grid ist jetzt der direkte Container für die Karten -->
   <div class="recipe-grid">
     <!-- Das Grid ist jetzt der direkte Container für die Karten -->
-    <div class="recipe-card-container">
-    <!--"Gehe durch das Array 'recipes'.
-    Für jedes Element erstelle diesen <div>."-->
+    <div
+      class="recipe-card-container"
+
     *ngFor="let recipe of recipes"
     [ngStyle]="{'--glow-color': recipe.color}"
+
+    (click)="openRecipe(recipe)">
+    <!--"Gehe durch das Array 'recipes'.
+    Für jedes Element erstelle diesen <div>."-->
       <!--Wenn der Benutzer auf diese Rezeptkarte klickt,
       wird die Angular-Methode openRecipe(recipe) aufgerufen.-->
-    (click)="openRecipe(recipe)">
 
  <div class="recipe-card">
 
